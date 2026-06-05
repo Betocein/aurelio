@@ -1,0 +1,87 @@
+import { useState, useEffect, useCallback } from 'react';
+import './Carousel.css';
+
+const slides = [
+  {
+    id: 1,
+    titulo: 'Bienvenido a Farmacia SaludPlus',
+    descripcion: 'Tu salud y bienestar son nuestra prioridad. Productos de calidad al mejor precio.',
+    color: '#2a9d8f',
+    icono: '🏥',
+  },
+  {
+    id: 2,
+    titulo: 'Grandes Descuentos en Vitaminas',
+    descripcion: 'Aprovecha nuestras promociones en vitaminas y suplementos para toda la familia.',
+    color: '#e76f51',
+    icono: '💊',
+  },
+  {
+    id: 3,
+    titulo: 'Cuidado Personal y Dermocosmética',
+    descripcion: 'Las mejores marcas en cuidado de la piel, higiene y bienestar personal.',
+    color: '#457b9d',
+    icono: '🧴',
+  },
+  {
+    id: 4,
+    titulo: 'Envío a Domicilio Gratis',
+    descripcion: 'Recibe tus medicamentos y productos en la puerta de tu casa sin costo adicional.',
+    color: '#e9c46a',
+    icono: '🚚',
+  },
+];
+
+export default function Carousel() {
+  const [current, setCurrent] = useState(0);
+
+  const next = useCallback(() => {
+    setCurrent((prev) => (prev + 1) % slides.length);
+  }, []);
+
+  const prev = useCallback(() => {
+    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(next, 5000);
+    return () => clearInterval(timer);
+  }, [next]);
+
+  return (
+    <div className="carousel">
+      <div
+        className="carousel-track"
+        style={{ transform: `translateX(-${current * 100}%)` }}
+      >
+        {slides.map((slide) => (
+          <div key={slide.id} className="carousel-slide" style={{ backgroundColor: slide.color }}>
+            <div className="carousel-content">
+              <span className="carousel-icon">{slide.icono}</span>
+              <h2 className="carousel-titulo">{slide.titulo}</h2>
+              <p className="carousel-descripcion">{slide.descripcion}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button className="carousel-btn carousel-prev" onClick={prev} aria-label="Anterior">
+        ‹
+      </button>
+      <button className="carousel-btn carousel-next" onClick={next} aria-label="Siguiente">
+        ›
+      </button>
+
+      <div className="carousel-indicators">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            className={`carousel-dot ${index === current ? 'active' : ''}`}
+            onClick={() => setCurrent(index)}
+            aria-label={`Ir a slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
