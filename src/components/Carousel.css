@@ -27,9 +27,16 @@
 }
 
 .carousel-icon {
-  font-size: 56px;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 16px;
+  height: 56px;
+}
+
+.carousel-icon svg {
+  width: 56px;
+  height: 56px;
 }
 
 .carousel-titulo {
@@ -53,7 +60,6 @@
   background: rgba(255,255,255,0.25);
   border: none;
   color: #fff;
-  font-size: 32px;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -62,7 +68,11 @@
   align-items: center;
   justify-content: center;
   transition: background 0.2s;
-  line-height: 1;
+}
+
+.carousel-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .carousel-btn:hover {

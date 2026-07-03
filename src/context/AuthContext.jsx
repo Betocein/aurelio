@@ -11,6 +11,8 @@ function authReducer(state, action) {
       return { ...state, user: null };
     case 'AGREGAR_PEDIDO':
       return { ...state, pedidos: [action.pedido, ...state.pedidos] };
+    case 'SET_USER':
+      return { ...state, user: action.user };
     default:
       return state;
   }
@@ -20,6 +22,13 @@ const initialState = { user: null, pedidos: [] };
 
 function init() {
   try {
+    const session = localStorage.getItem('farmacia_session');
+    if (session) {
+      const user = JSON.parse(session);
+      const saved = localStorage.getItem('farmacia_auth');
+      const pedidos = saved ? JSON.parse(saved).pedidos || [] : [];
+      return { user, pedidos };
+    }
     const saved = localStorage.getItem('farmacia_auth');
     return saved ? JSON.parse(saved) : initialState;
   } catch {
@@ -39,6 +48,7 @@ export function AuthProvider({ children }) {
     const user = users.find((u) => u.email === email && u.password === password);
     if (!user) return false;
     const { password: _, ...safe } = user;
+    localStorage.setItem('farmacia_session', JSON.stringify(safe));
     dispatch({ type: 'LOGIN', user: safe });
     return true;
   };
@@ -50,11 +60,15 @@ export function AuthProvider({ children }) {
     users.push(newUser);
     localStorage.setItem('farmacia_users', JSON.stringify(users));
     const { password: _, ...safe } = newUser;
+    localStorage.setItem('farmacia_session', JSON.stringify(safe));
     dispatch({ type: 'REGISTRAR', user: safe });
     return true;
   };
 
-  const logout = () => dispatch({ type: 'LOGOUT' });
+  const logout = () => {
+    localStorage.removeItem('farmacia_session');
+    dispatch({ type: 'LOGOUT' });
+  };
 
   const agregarPedido = (pedido) => {
     dispatch({ type: 'AGREGAR_PEDIDO', pedido: { id: Date.now(), fecha: new Date().toLocaleDateString(), ...pedido } });

@@ -1,7 +1,9 @@
+import { useState, useEffect, useCallback } from 'react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import Sidebar from '../components/Sidebar';
 import ProductList from '../components/ProductList';
 import { useFilters } from '../hooks/useFilters';
+import { fetchProducts } from '../services/api';
 import './Pages.css';
 
 export default function ProductsPage() {
@@ -9,13 +11,39 @@ export default function ProductsPage() {
     categoria,
     subcategoria,
     busqueda,
-    setBusqueda,
     breadcrumbs,
-    productosFiltrados,
     cambiarCategoria,
     cambiarSubcategoria,
-    limpiarFiltros,
   } = useFilters();
+
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState('');
+  const [busquedaLocal, setBusquedaLocal] = useState('');
+
+  const cargarProductos = useCallback(async () => {
+    setCargando(true);
+    setError('');
+    try {
+      const result = await fetchProducts({ categoria, subcategoria, busqueda: busquedaLocal });
+      setProductos(result.data);
+    } catch (err) {
+      setError(err.message);
+      setProductos([]);
+    } finally {
+      setCargando(false);
+    }
+  }, [categoria, subcategoria, busquedaLocal]);
+
+  useEffect(() => {
+    cargarProductos();
+  }, [cargarProductos]);
+
+  const limpiarFiltros = () => {
+    cambiarCategoria('todas');
+    cambiarSubcategoria('todas');
+    setBusquedaLocal('');
+  };
 
   return (
     <div className="page products-page">
@@ -41,11 +69,11 @@ export default function ProductsPage() {
           <input
             type="text"
             placeholder="Buscar productos, laboratorios..."
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
+            value={busquedaLocal}
+            onChange={(e) => setBusquedaLocal(e.target.value)}
           />
-          {busqueda && (
-            <button className="search-clear" onClick={() => setBusqueda('')}>✕</button>
+          {busquedaLocal && (
+            <button className="search-clear" onClick={() => setBusquedaLocal('')}>X</button>
           )}
         </div>
         <button className="btn-limpiar" onClick={limpiarFiltros}>
@@ -60,7 +88,19 @@ export default function ProductsPage() {
           onCategoriaChange={cambiarCategoria}
           onSubcategoriaChange={cambiarSubcategoria}
         />
-        <ProductList productos={productosFiltrados} />
+        {cargando ? (
+          <div className="product-list-loading">
+            <div className="spinner" />
+            <p>Cargando productos...</p>
+          </div>
+        ) : error ? (
+          <div className="product-list-error">
+            <p>{error}</p>
+            <button className="btn-limpiar" onClick={cargarProductos}>Reintentar</button>
+          </div>
+        ) : (
+          <ProductList productos={productos} />
+        )}
       </div>
     </div>
   );

@@ -32,6 +32,22 @@
   z-index: 1;
 }
 
+.product-badge-agotado {
+  background: #e76f51;
+  color: #fff;
+  left: auto;
+  right: 10px;
+}
+
+.product-stock-bajo {
+  font-size: 11px;
+  color: #e76f51;
+  background: #fef2f2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
 .product-image {
   height: 160px;
   display: flex;

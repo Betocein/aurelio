@@ -9,9 +9,9 @@ export default function AccountPage() {
       <div className="page auth-page">
         <div className="page-hero">
           <h1>Mi Cuenta</h1>
-          <p>Debes iniciar sesión para ver tu perfil.</p>
+          <p>Debes iniciar sesion para ver tu perfil.</p>
           <a href="/login" className="cta-btn" style={{ display: 'inline-block', marginTop: 12 }}>
-            Iniciar Sesión
+            Iniciar Sesion
           </a>
         </div>
       </div>
@@ -27,14 +27,14 @@ export default function AccountPage() {
 
       <div className="account-grid">
         <div className="account-card">
-          <h3>👤 Mis Datos</h3>
+          <h3>Datos personales</h3>
           <p><strong>Nombre:</strong> {user.nombre}</p>
           <p><strong>Email:</strong> {user.email}</p>
-          {user.telefono && <p><strong>Teléfono:</strong> {user.telefono}</p>}
+          {user.telefono && <p><strong>Telefono:</strong> {user.telefono}</p>}
         </div>
 
         <div className="account-card">
-          <h3>📊 Resumen</h3>
+          <h3>Resumen</h3>
           <p><strong>Pedidos realizados:</strong> {pedidos.length}</p>
           <p><strong>Miembro desde:</strong> {user.id ? new Date(user.id).toLocaleDateString() : 'Hoy'}</p>
         </div>
@@ -43,7 +43,7 @@ export default function AccountPage() {
       <div className="account-pedidos">
         <h2>Mis Pedidos</h2>
         {pedidos.length === 0 ? (
-          <p className="account-empty">No has realizado ningún pedido aún.</p>
+          <p className="account-empty">No has realizado ningun pedido aun.</p>
         ) : (
           <div className="pedidos-list">
             {pedidos.map((p) => (
@@ -54,14 +54,14 @@ export default function AccountPage() {
                   <span className="pedido-total">${p.total.toFixed(2)}</span>
                 </div>
                 <div className="pedido-body">
-                  <p><strong>Método de pago:</strong> {p.metodoPago}</p>
-                  <p><strong>Dirección:</strong> {p.direccion?.calle} {p.direccion?.numero}, {p.direccion?.colonia}, {p.direccion?.ciudad}</p>
+                  <p><strong>Metodo de pago:</strong> {p.metodoPago}</p>
+                  <p><strong>Direccion:</strong> {p.direccion?.calle} {p.direccion?.numero}, {p.direccion?.colonia}, {p.direccion?.ciudad}</p>
                   <details>
                     <summary>Ver productos ({p.items?.length})</summary>
                     <ul className="pedido-items">
                       {p.items?.map((item, i) => (
                         <li key={i}>
-                          {item.nombre} x{item.cantidad} — ${(item.precio * item.cantidad).toFixed(2)}
+                          {item.nombre} x{item.cantidad} &mdash; ${(item.precio * item.cantidad).toFixed(2)}
                         </li>
                       ))}
                     </ul>
@@ -74,8 +74,8 @@ export default function AccountPage() {
       </div>
 
       <div className="account-logout">
-        <button className="btn-submit" style={{ background: '#e76f51', maxWidth: 300, margin: '0 auto' }} onClick={logout}>
-          Cerrar Sesión
+        <button className="btn-submit btn-logout" onClick={logout}>
+          Cerrar Sesion
         </button>
       </div>
     </div>
